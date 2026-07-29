@@ -1,0 +1,10 @@
+samples:
+  - "SRR23609083"
+
+reference:
+  id: "NC_045512.2"
+  ensembl_url: "http://ftp.ensemblgenomes.org/pub/viruses/fasta/sars_cov_2/dna/Sars_cov_2.ASM985889v3.dna.toplevel.fa.gz"
+
+threads:
+  mapping: 4
+  trimming: 4

@@ -1,0 +1,12 @@
+# Git zignoruje wszystko co jest w katalogach
+data/**
+results/**
+.snakemake/
+
+# Ale nie zignoruje struktury podkatalogow
+!data/**/
+!results/**/
+
+# Ani plików .gitkeep
+!data/**/.gitkeep
+!results/**/.gitkeep
