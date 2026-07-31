@@ -1,0 +1,7 @@
+.nextflow/
+work/
+.nextflow.log*
+
+results/**
+!results/**/
+!results/**/.gitkeep

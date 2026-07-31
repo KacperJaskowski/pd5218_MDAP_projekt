@@ -1,0 +1,63 @@
+digraph "dag" {
+rankdir=TB;
+v0 [shape=point,label="",fixedsize=true,width=0.1,xlabel="channel.of"];
+v2 [label="GET_SRA_DATA"];
+v0 -> v2 [label="sample_ch"];
+
+v1 [label="GET_REFERENCE"];
+v8 [label="INDEX_REFERENCE"];
+v1 -> v8;
+
+v2 [label="GET_SRA_DATA"];
+v3 [label="FASTQC_RAW"];
+v2 -> v3;
+
+v3 [label="FASTQC_RAW"];
+v4 [shape=point];
+v3 -> v4;
+
+v2 [label="GET_SRA_DATA"];
+v5 [label="TRIM_READS"];
+v2 -> v5;
+
+v5 [label="TRIM_READS"];
+v9 [label="MAP_READS"];
+v5 -> v9;
+
+v5 [label="TRIM_READS"];
+v7 [shape=point];
+v5 -> v7;
+
+v5 [label="TRIM_READS"];
+v6 [shape=point];
+v5 -> v6;
+
+v8 [label="INDEX_REFERENCE"];
+v9 [label="MAP_READS"];
+v8 -> v9;
+
+v9 [label="MAP_READS"];
+v10 [label="INDEX_BAM"];
+v9 -> v10;
+
+v10 [label="INDEX_BAM"];
+v11 [label="COVERAGE"];
+v10 -> v11;
+
+v11 [label="COVERAGE"];
+v12 [shape=point];
+v11 -> v12;
+
+v8 [label="INDEX_REFERENCE"];
+v13 [label="CALL_VARIANTS"];
+v8 -> v13;
+
+v10 [label="INDEX_BAM"];
+v13 [label="CALL_VARIANTS"];
+v10 -> v13;
+
+v13 [label="CALL_VARIANTS"];
+v14 [shape=point];
+v13 -> v14;
+
+}
