@@ -61,5 +61,46 @@ Po zakończeniu analizy można wygenerować pliki ułatwiające weryfikację pop
   - Generuje interaktywny plik HTML ze statystykami dotyczącymi czasu wykonania reguł, wykorzystania zasobów oraz powiązaniami plików: \
 `snakemake --report report.html`
 
+## Nextflow
+### Struktura katalogów i plików w folderze Nextflow
+```text
+Nextflow/
+├── main.nf                   # Główny skrypt potoku (definicje procesów i workflow)
+├── nextflow.config           # Plik konfiguracyjny (parametry, zasoby, środowisko)
+├── envs/
+│   └── environment.yaml      # Definicja środowiska analitycznego
+├── results/                  # Katalog z wynikami 
+│   ├── raw/                  # Pobrane surowe odczyty (.fastq.gz)
+│   ├── trimmed/              # Odczyty po filtracji jakościowej
+│   ├── reference/            # Genom referencyjny z indeksami BWA/Samtools
+│   ├── qc/                   # Raporty z kontroli jakości (FastQC, fastp)
+│   ├── mapping/              # Dopasowania (zindeksowane pliki .bam)
+│   ├── coverage/             # Statystyki pokrycia genomu
+│   └── variants/             # Plik .vcf z wykrytymi mutacjami
+├── dag.png                   # Schemat grafowy (DAG) wykonania potoku
+└── report.html               # Raport wykorzystania zasobów
+```
+
+### Pliki konfiguracyjne i wejściowe
+`nextflow.config` Służy do separacji logiki od konfiguracji. Zawiera blok params i process. Blok params określa numer SRA, link do genomu referencyjnego oraz nazwe folderu wyjściowego. W bloku process zdefiniowano przydział wątków procesora dla zadań (procesy TRIM_READS i MAP_READS otrzymują 4 rdzenie, reszta działa jednowątkowo).
+
+`Channels` Dane wejściowe w main.nf inicjowane są za pomocą kanałów, które przekazują informacje między procesami, zapewiając asynchroniczne wykonanie.
+
+### Środowisko pracy
+Podobnie jak w pierwszej części, projekt wykorzystuje menedżer pakietów Conda. Definicja środowiska (envs/environment.yaml) wskazuje kanały conda-forge oraz bioconda. Nextflow, wsparty dyrektywą conda { enabled = true }, automatycznie izoluje procesy pobierając narzędzia (bwa, samtools, bcftools, fastp, fastqc).
+
+### Opis uruchomienia
+Aby uruchomić potok w Nextflow, należy użyć polecenia:
+
+`nextflow run main.nf -with-report report.html -with-dag dag.png`
+
+- Flagi uruchomieniowe:
+
+  - run main.nf: Kompiluje i wykonuje główny przepływ opisany w bloku workflow.
+
+  - with-report report.html: Automatycznie tworzy interaktywny raport HTML z podsumowaniem czasu trwania zadań, użycia pamięci RAM i procesora.
+
+  - with-dag dag.png: Generuje graf skierowany obrazujący przepływ danych pomiędzy procesami.
+
 
 
