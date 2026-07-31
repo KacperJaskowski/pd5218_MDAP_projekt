@@ -55,10 +55,10 @@ Aby uruchomić pełen proces należy w głównym katalogu projektu w terminalu w
 Generowanie dokumentacji wizualnej
 Po zakończeniu analizy można wygenerować pliki ułatwiające weryfikację poprawności przepływu pracy:
 - Wizualizacja grafu zadań (DAG):
-  - Tworzy plik graficzny obrazujący przepływ danych pomiędzy procesami. Wymaga zainstalowanego w systemie narzędzia graphviz.
+  - Tworzy plik graficzny obrazujący przepływ danych pomiędzy procesami. Wymaga zainstalowanego w systemie narzędzia graphviz. \
 `snakemake --dag | dot -Tpng > dag.png`
 - Raport wykonania:
-  - Generuje interaktywny plik HTML ze statystykami dotyczącymi czasu wykonania reguł, wykorzystania zasobów oraz powiązaniami plików:
+  - Generuje interaktywny plik HTML ze statystykami dotyczącymi czasu wykonania reguł, wykorzystania zasobów oraz powiązaniami plików: \
 `snakemake --report report.html`
 
 
