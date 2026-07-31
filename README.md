@@ -28,19 +28,19 @@ Zarządzanie środowiskiem oraz parametrami analizy jest całkowicie wydzielone 
   - przydział zasobów obliczeniowych (np. liczba wątków przydzielona do procesów mapowania i przycinania). 
 
 `envs/environment.yaml` Plik jest odpowiedzialny za tworzenie środowiska analizy. Zawiera:
-- listę niezbędnych kanałów (conda-forge, bioconda)
+- listę niezbędnych kanałów (conda-forge, bioconda),
 - listę narzędzi (SRA-tools, FastQC, fastp, BWA, Samtools, Bcftools), które są instalowane automatycznie przed rozpoczęciem analizy.
 #### Dane wejściowe
 Jako wejście potok traktuje informacje zapisane w pliku config.yaml, na podstawie których samodzielnie pobiera:
-- Genom referencyjny: SARS-CoV-2 Wuhan-Hu-1 (pobierany bezpośrednio z serwerów Ensembl za pomocą komend powłoki systemowej).
-- Dane sekwencjonowania: Surowe odczyty (pliki FASTQ) powiązane z numerem SRA analizowanej próbki, pobierane z bazy NCBI za pomocą narzędzia fastq-dump z pakietu SRA-tools.
+- Genom referencyjny: SARS-CoV-2 Wuhan-Hu-1.
+- Dane sekwencjonowania: Surowe odczyty FASTQ powiązane z numerem SRA analizowanej próbki, pobierane z bazy NCBI za pomocą narzędzia fastq-dump z pakietu SRA-tools.
 ### Opis plików wyjściowych
 Potok generuje zbiór plików wynikowych zgrupowanych w dedykowanych folderach wewnątrz katalogu results/:
 - Raporty kontroli jakości (results/qc/):
   - Pliki .html z programu FastQC do oceny jakości surowych danych.
   - Pliki .html z programu fastp dokumentujące proces usuwania sekwencji adaptorowych, ukazując jakość odczytów "przed" i "po" filtrowaniu.
 - Dopasowania do genomu (results/mapping/):
-  - Plik .sorted.bam (zindeksowany przez .bam.bai) to w posortowany plik binarny zawierający odczyty próbki precyzyjnie zmapowane do referencyjnego genomu wirusa. Służy do analiz numerycznych oraz wizualizacji.
+  - Plik .sorted.bam (zindeksowany przez .bam.bai) to w posortowany plik binarny zawierający odczyty próbki zmapowane do referencyjnego genomu wirusa. Służy do analiz numerycznych oraz wizualizacji.
 - Pokrycie genomu (results/coverage/):
   - Plik _coverage.txt to tabela wygenerowana przez narzędzie samtools coverage, informująca o tym, jaki procent referencji został pokryty sekwencją oraz jaka była średnia głębokość (depth) odczytów.
 - Wykryte warianty (results/variants/):
